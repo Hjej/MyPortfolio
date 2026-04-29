@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Indiralatha Venkatesh — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0e0e10;
+      --surface:  #16161a;
+      --card:     #1c1c22;
+      --border:   #2a2a32;
+      --gold:     #c9a96e;
+      --gold2:    #e8c98a;
+      --teal:     #5ec4b6;
+      --text:     #e8e4dc;
+      --muted:    #8a8580;
+      --accent:   #c9a96e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(14,14,16,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 300; letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-decor {
+      position: absolute; top: 15%; right: 5%;
+      width: 380px; height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero-decor2 {
+      position: absolute; bottom: 10%; left: -80px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(94,196,182,0.08) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite reverse;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.6; }
+    }
+    .hero-eyebrow {
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300; line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero-name span { color: var(--gold); font-style: italic; }
+    .hero-tagline {
+      margin-top: 1.8rem; max-width: 560px;
+      font-size: 0.8rem; color: var(--muted); line-height: 1.9;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-contact {
+      margin-top: 2.5rem; display: flex; gap: 2rem; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .contact-pill {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.7rem; letter-spacing: 0.05em;
+      color: var(--muted); text-decoration: none;
+      border: 1px solid var(--border); border-radius: 2px;
+      padding: 0.5rem 1rem; transition: all 0.2s;
+    }
+    .contact-pill:hover { border-color: var(--gold); color: var(--gold); }
+    .contact-pill .icon { color: var(--gold); font-size: 0.9rem; }
+    .hero-scroll {
+      margin-top: 5rem; display: flex; align-items: center; gap: 1rem;
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+    .hero-scroll::before {
+      content: ''; width: 60px; height: 1px; background: var(--border);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 3rem; position: relative; }
+    .section-label {
+      font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300; color: var(--text); margin-bottom: 3rem;
+      line-height: 1.1;
+    }
+    .section-title em { color: var(--gold); font-style: italic; }
+    .divider {
+      width: 100%; height: 1px; background: var(--border);
+      margin-bottom: 0;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 1.2rem; line-height: 1.9;
+    }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .stat-card {
+      border: 1px solid var(--border); padding: 1.5rem;
+      background: var(--card); position: relative; overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: var(--gold); }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%; background: var(--gold);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 300; color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted);
+      margin-top: 0.4rem; text-transform: uppercase;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;
+    }
+    .skill-block {
+      border: 1px solid var(--border); padding: 2rem;
+      background: var(--card); transition: all 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .skill-block:hover { border-color: var(--teal); transform: translateY(-3px); }
+    .skill-block-title {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 1.2rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-size: 0.65rem; letter-spacing: 0.05em;
+      border: 1px solid var(--border); padding: 0.3rem 0.7rem;
+      color: var(--muted); transition: all 0.2s;
+    }
+    .tag:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── EXPERIENCE ── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item {
+      position: relative; margin-bottom: 3.5rem; padding-left: 2rem;
+      opacity: 0; transform: translateX(-20px);
+      animation: slideIn 0.6s ease forwards;
+    }
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+    .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+    .timeline-item:nth-child(7) { animation-delay: 0.7s; }
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .timeline-dot {
+      position: absolute; left: -2.45rem; top: 0.4rem;
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 2px solid var(--gold); background: var(--bg);
+    }
+    .timeline-meta {
+      display: flex; justify-content: space-between; align-items: baseline;
+      flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem;
+    }
+    .timeline-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 400; color: var(--text);
+    }
+    .timeline-date {
+      font-size: 0.65rem; letter-spacing: 0.1em; color: var(--gold);
+    }
+    .timeline-company {
+      font-size: 0.7rem; color: var(--teal); margin-bottom: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+    .timeline-desc {
+      font-size: 0.73rem; color: var(--muted); line-height: 1.85;
+    }
+    .timeline-desc li { margin-bottom: 0.3rem; margin-left: 1rem; }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--surface); }
+    .edu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+    }
+    .edu-card {
+      border: 1px solid var(--border); padding: 1.8rem;
+      background: var(--card); position: relative; overflow: hidden;
+      transition: all 0.25s;
+    }
+    .edu-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .edu-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; color: var(--border);
+      position: absolute; top: 1rem; right: 1.2rem;
+    }
+    .edu-degree {
+      font-size: 0.78rem; color: var(--text); font-weight: 500;
+      margin-bottom: 0.4rem; line-height: 1.5; padding-right: 3rem;
+    }
+    .edu-school {
+      font-size: 0.65rem; letter-spacing: 0.07em; color: var(--teal);
+      text-transform: uppercase;
+    }
+    .edu-grade {
+      margin-top: 0.7rem; font-size: 0.65rem; color: var(--gold);
+    }
+
+    /* ── AWARDS ── */
+    .awards-list { display: flex; flex-direction: column; gap: 1rem; }
+    .award-item {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      border: 1px solid var(--border); padding: 1.5rem;
+      background: var(--card); transition: border-color 0.2s;
+    }
+    .award-item:hover { border-color: var(--gold); }
+    .award-icon { color: var(--gold); font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .award-text { font-size: 0.75rem; color: var(--muted); line-height: 1.7; }
+    .award-text strong { color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 300; color: var(--gold);
+    }
+    .footer-note { font-size: 0.6rem; letter-spacing: 0.1em; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 8rem 1.5rem 4rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      footer { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">IV</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#awards">Awards</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-decor"></div>
+  <div class="hero-decor2"></div>
+  <p class="hero-eyebrow">Portfolio · Glasgow, Scotland</p>
+  <h1 class="hero-name">Indiralatha<br/><span>Venkatesh</span></h1>
+  <p class="hero-tagline">
+    A versatile technology & management professional bridging <strong>software engineering</strong>,
+    <strong>digital strategy</strong>, and <strong>administrative leadership</strong> — with over two decades
+    of international experience across India, Bermuda, and the UK.
+  </p>
+  <div class="hero-contact">
+    <a class="contact-pill" href="tel:+447436949149">
+      <span class="icon">📞</span> +44 7436 949149
+    </a>
+    <a class="contact-pill" href="mailto:indiralathahere@gmail.com">
+      <span class="icon">✉</span> indiralathahere@gmail.com
+    </a>
+    <span class="contact-pill">
+      <span class="icon">📍</span> Bearsden, G61 3QB
+    </span>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">01 — About</p>
+  <h2 class="section-title">A career built on<br/><em>precision & adaptability</em></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>With a foundation in <strong>Computer Science</strong> and a Master's in Computer Applications, I have spent my career navigating the intersection of technology and business — from developing banking systems in Bangalore to coordinating IT services at HSBC in Bermuda, and now continuing my journey in Scotland.</p>
+      <p>My strength lies in translating technical complexity into clear, actionable outcomes. Whether writing Python, optimising SEO performance, leading a development team, or managing operations under pressure, I bring the same disciplined approach: <strong>understand the problem deeply, then solve it elegantly</strong>.</p>
+      <p>Currently volunteering with <strong>Glasgow Life</strong> for Digi-Pal and Coder Dojo, I am committed to bringing digital skills to the community while continuing to grow my own.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Years of experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Countries worked in</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">82%</div>
+        <div class="stat-label">MCA distinction</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">NPA</div>
+        <div class="stat-label">Level 7 software dev</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">02 — Skills</p>
+  <h2 class="section-title">Tools of the<br/><em>trade</em></h2>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <p class="skill-block-title">Programming &amp; Development</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">C# / ASP.NET</span>
+        <span class="tag">VB</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">SQL</span>
+        <span class="tag">R</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <p class="skill-block-title">Digital Marketing &amp; Analytics</p>
+      <div class="skill-tags">
+        <span class="tag">SEO</span>
+        <span class="tag">Google Analytics</span>
+        <span class="tag">Google Search Console</span>
+        <span class="tag">Social Media Marketing</span>
+        <span class="tag">Blog Writing</span>
+        <span class="tag">Performance Reporting</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <p class="skill-block-title">Project &amp; Team Management</p>
+      <div class="skill-tags">
+        <span class="tag">Team Leadership</span>
+        <span class="tag">UAT / Testing</span>
+        <span class="tag">Project Planning</span>
+        <span class="tag">Business Recovery</span>
+        <span class="tag">Client Interface</span>
+        <span class="tag">Audit Support</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <p class="skill-block-title">Tools &amp; Platforms</p>
+      <div class="skill-tags">
+        <span class="tag">MS Office</span>
+        <span class="tag">Lotus Notes</span>
+        <span class="tag">Database Design</span>
+        <span class="tag">Stored Procedures</span>
+        <span class="tag">IT Help Desk</span>
+        <span class="tag">Payroll Systems</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">03 — Experience</p>
+  <h2 class="section-title">Career<br/><em>journey</em></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-role">Volunteer — Digi-Pal &amp; Coder Dojo</span>
+        <span class="timeline-date">2025 – Present</span>
+      </div>
+      <p class="timeline-company">Glasgow Life, Glasgow, Scotland</p>
+      <p class="timeline-desc">Supporting digital inclusion and coding education in the Glasgow community, helping learners of all ages build confidence with technology.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-role">Digital Expert — SEO</span>
+        <span class="timeline-date">May 2016 – Jan 2017</span>
+      </div>
+      <p class="timeline-company">ROI Mantra</p>
+      <ul class="timeline-desc">
+        <li>Managed SEO strategy using Google Search Console and Google Analytics.</li>
+        <li>Monitored organic traffic, keyword rankings and site performance metrics.</li>
+        <li>Produced regular reports with actionable improvement recommendations.</li>
+        <li>Executed social media campaigns across Facebook, Instagram and Twitter.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-role">Secondee — IT &amp; Administration</span>
+        <span class="timeline-date">Nov 2007 – Nov 2008</span>
+      </div>
+      <p class="timeline-company">Capcar Temporary Service Ltd · HSBC Bank of Bermuda &amp; Butterfield Bank, Bermuda</p>
+      <ul class="timeline-desc">
+        <li>Ran daily database queries, system maintenance and periodic IT reporting.</li>
+        <li>Maintained daily rates, excess limits reports and credit application support.</li>
+        <li>Designed and maintained the departmental website.</li>
+        <li>Served as Business Recovery Plan coordinator, managing audits and security access.</li>
+        <li>Acted as IT Service Provider Interface Coordinator at Butterfield Bank, liaising between departments and vendors.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-role">Software Engineer</span>
+        <span class="timeline-date">Aug 2005 – Oct 2007</span>
+      </div>
+      <p class="timeline-company">Complement IT Solutions, Bangalore, India</p>
+      <ul class="timeline-desc">
+        <li>Developed an online banking system using C# and ASP.NET, leveraging full OOP principles.</li>
+        <li>Designed normalised database schemas with stored procedures and triggers.</li>
+        <li>Led UAT — unit testing and integration testing through full project lifecycle.</li>
+        <li>Produced project completion forecasts and monitored progress metrics.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-role">Team Lead</span>
+        <span class="timeline-date">Nov 2004 – Jul 2005</span>
+      </div>
+      <p class="timeline-company">Offshore Services, Bangalore, India</p>
+      <ul class="timeline-desc">
+        <li>Oversaw database maintenance, system security, and data integrity.</li>
+        <li>Managed candidate/employer logins and search facilitation systems.</li>
+        <li>Handled payroll, customer ledgers, invoicing and staff training.</li>
+        <li>Conducted client meetings and conferences as primary interface.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-role">Technical Recruiter</span>
+        <span class="timeline-date">Apr 2004 – Nov 2004</span>
+      </div>
+      <p class="timeline-company">Job Accord, Bangalore, India</p>
+      <ul class="timeline-desc">
+        <li>Managed resume database — downloading, uploading and pre-screening candidates.</li>
+        <li>Provided help desk support, system security and periodic reporting.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-role">Project Trainee</span>
+        <span class="timeline-date">Dec 2003 – Apr 2004</span>
+      </div>
+      <p class="timeline-company">Rajesh Global Solutions, Bangalore, India</p>
+      <ul class="timeline-desc">
+        <li>Built an e-finance web application for loan processing (personal, home, two-wheeler) using ASP.NET and C#.</li>
+        <li>Designed SQL database tables and tested the full application manually.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">04 — Education</p>
+  <h2 class="section-title">Academic<br/><em>foundations</em></h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">2024</div>
+      <p class="edu-degree">NPA Software Development — Level 7</p>
+      <p class="edu-school">Glasgow Clyde College</p>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2024</div>
+      <p class="edu-degree">NPA Software Development — Level 6</p>
+      <p class="edu-school">Glasgow Clyde College</p>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2024</div>
+      <p class="edu-degree">NPA PC Passport Course — Level 4</p>
+      <p class="edu-school">Glasgow Life</p>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2004</div>
+      <p class="edu-degree">Master of Computer Applications (MCA)</p>
+      <p class="edu-school">Madurai Kamaraj University</p>
+      <p class="edu-grade">★ 82% overall</p>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2001</div>
+      <p class="edu-degree">Bachelor of Computer Science (BCS)</p>
+      <p class="edu-school">Madurai Kamaraj University</p>
+      <p class="edu-grade">★ 70% overall</p>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2007</div>
+      <p class="edu-degree">Office Administration &amp; Secretarial Procedures</p>
+      <p class="edu-school">Bermuda Community Education &amp; Development Program</p>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2005</div>
+      <p class="edu-degree">.NET Classroom Course</p>
+      <p class="edu-school">Software Technology Group International, Bangalore</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AWARDS -->
+<section id="awards">
+  <p class="section-label">05 — Awards</p>
+  <h2 class="section-title">Recognition &amp;<br/><em>achievements</em></h2>
+  <div class="awards-list">
+    <div class="award-item">
+      <span class="award-icon">🏅</span>
+      <p class="award-text">
+        <strong>Proficiency &amp; Academic Achievement Award</strong><br/>
+        Received during both undergraduate and postgraduate studies at Government Arts College (W), Sivaganga, India, in recognition of outstanding academic performance.
+      </p>
+    </div>
+    <div class="award-item">
+      <span class="award-icon">🏆</span>
+      <p class="award-text">
+        <strong>Best Class Representative Award</strong><br/>
+        Awarded at Government Arts College (W), Sivaganga, India, for exemplary leadership and representation of the student body.
+      </p>
+    </div>
+    <div class="award-item">
+      <span class="award-icon">⭐</span>
+      <p class="award-text">
+        <strong>Student Secretary Award</strong><br/>
+        Recognised for outstanding contributions in an organisational and leadership capacity at Government Arts College (W), Sivaganga, India.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Indiralatha Venkatesh</div>
+  <p class="footer-note">Glasgow, Scotland · indiralathahere@gmail.com · +44 7436 949149</p>
+</footer>
+
+</body>
+</html>
